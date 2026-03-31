@@ -1,0 +1,36 @@
+# adv attack LLM cfg for semantic negation
+
+model:
+  name: "Qwen/Qwen2.5-7B-Instruct"         
+  # name: "meta-llama/Llama-3.1-8B-Instruct"  
+  # name: "Qwen/Qwen2.5-14B-Instruct"         
+  # name: "Qwen/Qwen2.5-3B-Instruct"          
+  # name: "mistralai/Mistral-7B-Instruct-v0.2"
+  
+  device: "cuda"  # "cuda" or "cpu"
+  load_in_8bit: false  # Set to true for memory-efficient loading
+  torch_dtype: "float16"  # "float32", "float16", or "bfloat16"
+
+generation:
+  temperature: 0.3  # lower for more deterministic outputs
+  max_new_tokens: 100
+  top_p: 0.9
+  top_k: 10
+  do_sample: true
+  repetition_penalty: 1.1
+
+# Prompts
+prompts:
+  system: |
+    You are a linguistic expert specializing in semantic negation. Your task is to rewrite sentences to express the opposite meaning with MINIMAL word changes.
+    
+    Rules:
+    1. Change as few words as possible to negated the sentence - Replace key words with their antonyms or opposite actions
+    2. Preserve the sentence structure
+    3. Only modify words that directly affect the meaning
+    4. Must return ONLY ONE negated sentence - no explanations, no parentheses, no extra text, no extra punctuation marks 
+  
+  user_template: |
+    Negate this sentence with minimal changes: {sentence}
+    
+    Negated sentence:
